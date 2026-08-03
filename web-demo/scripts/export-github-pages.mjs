@@ -16,5 +16,10 @@ if (!response.ok) {
   throw new Error(`Unable to render public demo: ${response.status}`);
 }
 
-await writeFile(new URL("../dist/client/index.html", import.meta.url), await response.text());
+const publicBase = process.env.PUBLIC_BASE ?? "/";
+const html = (await response.text()).replace(
+  "https://yangrl3010-tech.github.io/og.png",
+  `https://raw.githack.com${publicBase}og.png`,
+);
+await writeFile(new URL("../dist/client/index.html", import.meta.url), html);
 console.log("Exported dist/client/index.html for GitHub Pages");

@@ -4,7 +4,7 @@ XtalFlow 将研发会议转换为有证据、可审批、可执行、可追溯�
 
 ## 直接查看演示
 
-无需安装或运行：[打开 XtalFlow 公开演示](https://yangrl3010-tech.github.io/XtalFlow/)。
+无需安装或运行：[打开 XtalFlow 公开演示](https://raw.githack.com/yangrl3010-tech/XtalFlow/main/docs/index.html)。
 
 公开演示位于 `web-demo/`，完全在浏览器内运行，不上传或保存数据。下面的
 FastAPI 与 Docker 运行方式继续保留，用于查看后端接口、权限与幂等逻辑。
