@@ -66,3 +66,14 @@ test("contains a complete client-side demo workflow and no API dependency", asyn
   await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
   await access(new URL("../.openai/hosting.json", import.meta.url));
 });
+
+test("exports the server-rendered shell as a static Pages entry", async () => {
+  const { execFile } = await import("node:child_process");
+  const { promisify } = await import("node:util");
+  await promisify(execFile)(process.execPath, ["scripts/export-github-pages.mjs"], {
+    cwd: new URL("..", import.meta.url),
+  });
+  const html = await readFile(new URL("../dist/client/index.html", import.meta.url), "utf8");
+  assert.match(html, /XtalFlow/);
+  assert.match(html, /生成实验决策包/);
+});
