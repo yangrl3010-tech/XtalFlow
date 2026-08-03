@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XtalFlow · 研发决策与知识治理中枢</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/">
+          <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+          <span>
+            <strong>XtalFlow</strong>
+            <small>研发决策中枢</small>
+          </span>
+        </a>
+        <nav>
+          <button class="nav-item active"><span>◫</span> 决策工作台</button>
+          <button class="nav-item"><span>⌁</span> 实验运行</button>
+          <button class="nav-item"><span>◇</span> 知识资产</button>
+          <button class="nav-item"><span>◎</span> 审计记录</button>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="model-state"><span></span> 离线演示模式</div>
+          <p>所有数据均为虚构演示数据</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">XTALPI × FEISHU · AUTONOMOUS LAB</div>
+            <h1>把讨论变成可执行的实验决策</h1>
+          </div>
+          <div class="top-actions">
+            <button id="resetButton" class="button ghost">重置演示</button>
+            <span class="avatar">研</span>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div class="hero-copy">
+            <span class="pill blue">预置会议</span>
+            <h2 id="meetingTitle">候选化合物合成条件筛选讨论会</h2>
+            <p>从会议原文提取目标、参数、争议与风险，经专家审批后提交实验，并将结果沉淀为可复用知识。</p>
+            <div class="meeting-meta">
+              <span>◷ 12分10秒</span>
+              <span>♙ 5位参与者</span>
+              <span>▦ 合成条件筛选</span>
+            </div>
+          </div>
+          <button id="primaryAction" class="button primary">生成实验决策包 <b>→</b></button>
+        </section>
+
+        <section class="flow-strip" aria-label="研发闭环进度">
+          <div class="flow-step current" data-step="meeting"><span>1</span><b>会议导入</b><small>已完成</small></div>
+          <i></i>
+          <div class="flow-step" data-step="review"><span>2</span><b>证据审查</b><small>等待生成</small></div>
+          <i></i>
+          <div class="flow-step" data-step="approval"><span>3</span><b>专家批准</b><small>尚未开始</small></div>
+          <i></i>
+          <div class="flow-step" data-step="experiment"><span>4</span><b>实验执行</b><small>尚未开始</small></div>
+          <i></i>
+          <div class="flow-step" data-step="knowledge"><span>5</span><b>知识沉淀</b><small>尚未开始</small></div>
+        </section>
+
+        <div id="message" class="message hidden"></div>
+
+        <section class="workspace-grid">
+          <article class="panel transcript-panel">
+            <div class="panel-head">
+              <div>
+                <span class="section-index">01</span>
+                <h3>会议原文</h3>
+              </div>
+              <span class="pill neutral">飞书妙记 · Mock</span>
+            </div>
+            <div id="transcript" class="transcript"></div>
+          </article>
+
+          <article class="panel decision-panel">
+            <div class="panel-head">
+              <div>
+                <span class="section-index">02</span>
+                <h3>实验决策卡</h3>
+              </div>
+              <span id="packageStatus" class="pill neutral">等待生成</span>
+            </div>
+            <div id="decisionEmpty" class="empty-state">
+              <div class="empty-icon">✦</div>
+              <h4>等待AI编译会议决策</h4>
+              <p>关键字段将附带原文证据、置信度和来源类型。</p>
+            </div>
+            <div id="decisionContent" class="hidden"></div>
+          </article>
+        </section>
+
+        <section id="resultSection" class="panel result-panel hidden">
+          <div class="panel-head">
+            <div>
+              <span class="section-index">03</span>
+              <h3>实验回流与知识卡</h3>
+            </div>
+            <span class="pill purple">完整谱系</span>
+          </div>
+          <div id="resultContent"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,9 @@
+services:
+  xtalflow:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      XTALFLOW_MODEL_MODE: offline_demo
+    restart: unless-stopped
+
